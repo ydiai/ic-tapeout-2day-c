@@ -1,0 +1,14 @@
+{
+  "num": 6,
+  "slug": "analog",
+  "title": "Analog（Schematic、SPICE Report）",
+  "day": 1,
+  "status": "SKIPPED",
+  "tool": "ngspice",
+  "summary": "無網表（額度或格式問題）",
+  "docs": [
+    "SPICE_Report.md"
+  ],
+  "metrics": {},
+  "notes": []
+}
