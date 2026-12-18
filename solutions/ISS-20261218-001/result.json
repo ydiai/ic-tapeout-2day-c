@@ -1,0 +1,146 @@
+{
+  "issue_id": "ISS-20261218-001",
+  "title": "High‑Frequency Gilbert Cell Mixer Design Challenge",
+  "format": "sp",
+  "tool": "ngspice",
+  "attempts": 3,
+  "history": [
+    {
+      "attempt": 1,
+      "static": [],
+      "specs": [
+        {
+          "name": "conversion_gain_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "noise_figure_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "power_consumption_mv",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "ip3_dbm",
+          "worst": null,
+          "status": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "static": [],
+      "specs": [
+        {
+          "name": "conversion_gain_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "noise_figure_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "power_consumption_mv",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "ip3_dbm",
+          "worst": null,
+          "status": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "static": [],
+      "specs": [
+        {
+          "name": "conversion_gain_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "noise_figure_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "power_consumption_mv",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "ip3_dbm",
+          "worst": null,
+          "status": "UNKNOWN"
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "scenarios": [
+    "TT",
+    "SS_hot",
+    "FF_cold"
+  ],
+  "specs": [
+    {
+      "name": "conversion_gain_db",
+      "op": "between",
+      "target": [
+        6,
+        10
+      ],
+      "worst": null,
+      "per_scenario": [
+        null,
+        null,
+        null
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "name": "noise_figure_db",
+      "op": "<=",
+      "target": 5,
+      "worst": null,
+      "per_scenario": [
+        null,
+        null,
+        null
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "name": "power_consumption_mv",
+      "op": "<=",
+      "target": 30,
+      "worst": null,
+      "per_scenario": [
+        null,
+        null,
+        null
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "name": "ip3_dbm",
+      "op": ">=",
+      "target": 0,
+      "worst": null,
+      "per_scenario": [
+        null,
+        null,
+        null
+      ],
+      "status": "UNKNOWN"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "High‑Frequency Gilbert Cell Mixer Design Challenge",
+  "process": "0.18 µm CMOS, 2‑metal‑layer metal stack, typical Vt devices",
+  "brief": "core_area <= 0.5 mm^2；max_pin_count <= 40",
+  "specs": [
+    {
+      "name": "conversion_gain_db",
+      "op": "between",
+      "target": [
+        6,
+        10
+      ],
+      "unit": "dB"
+    },
+    {
+      "name": "noise_figure_db",
+      "op": "<=",
+      "target": 5,
+      "unit": "dB"
+    },
+    {
+      "name": "power_consumption_mv",
+      "op": "<=",
+      "target": 30,
+      "unit": "mW"
+    },
+    {
+      "name": "ip3_dbm",
+      "op": ">=",
+      "target": 0,
+      "unit": "dBm"
+    }
+  ]
+}

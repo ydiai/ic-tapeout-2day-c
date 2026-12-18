@@ -1,0 +1,100 @@
+{
+  "title": "High‑Frequency Gilbert Cell Mixer Design Challenge",
+  "domain": "rf",
+  "theme": "RF front‑end mixer for 2.4 GHz ISM band",
+  "scenario": "設計一個在 2.4 GHz RF 與 2.3 GHz LO 下工作的 Gilbert‑Cell 混頻器。此混頻器必須在 0.18 µm CMOS 平台上同時滿足低噪聲、寬帶寬與高線性，且必須在 10 分鐘內以 ngspice 完成驗證。頻率相近的 RF/LO、嚴格的功耗與增益要求形成高度拉扯，使得此任務極具挑戰性。",
+  "difficulty": 4,
+  "process_assumption": "0.18 µm CMOS, 2‑metal‑layer metal stack, typical Vt devices",
+  "specs": [
+    {
+      "name": "rf_frequency_ghz",
+      "op": "==",
+      "target": 2.4,
+      "unit": "GHz",
+      "cond": "steady‑state sinusoid"
+    },
+    {
+      "name": "lo_frequency_ghz",
+      "op": "==",
+      "target": 2.3,
+      "unit": "GHz",
+      "cond": "steady‑state sinusoid"
+    },
+    {
+      "name": "conversion_gain_db",
+      "op": "between",
+      "target": [
+        6,
+        10
+      ],
+      "unit": "dB",
+      "cond": "1 dB compression point"
+    },
+    {
+      "name": "noise_figure_db",
+      "op": "<=",
+      "target": 5,
+      "unit": "dB",
+      "cond": "cold‑temperature (−40 °C) measurement"
+    },
+    {
+      "name": "power_consumption_mv",
+      "op": "<=",
+      "target": 30,
+      "unit": "mW",
+      "cond": "typical 1.8 V supply"
+    },
+    {
+      "name": "ip3_dbm",
+      "op": ">=",
+      "target": 0,
+      "unit": "dBm",
+      "cond": "two‑tone test, 10 MHz offset"
+    }
+  ],
+  "corners": [
+    "TT_25C_1.8V",
+    "FF_85C_1.8V",
+    "SS_-40C_1.8V"
+  ],
+  "constraints": [
+    "core_area <= 0.5 mm^2",
+    "max_pin_count <= 40"
+  ],
+  "tradeoffs": [
+    "提升 conversion_gain (>=10 dB) 會直接增加 power_consumption (>30 mW) 與噪聲 (noise_figure >5 dB)。",
+    "降低 noise_figure (<=5 dB) 必須縮小晶體管寬度，導致 ip3 下降至低於 0 dBm，影響線性度。"
+  ],
+  "pitfalls": [
+    "LO 泄漏至 RF 端產生鏡像干擾，若匹配網路設計不當會嚴重降低 NF。",
+    "在 2.3 GHz LO 上的相位噪聲未被抑制，會導致混頻輸出失真與 IP3 下降。"
+  ],
+  "acceptance": {
+    "tool": "ngspice",
+    "testbench_sketch": "1) 產生 2.4 GHz RF 與 2.3 GHz LO 正弦源；2) 施加 0 dBm RF 及 0 dBm LO；3) 觀測差頻輸出功率、噪聲功率與 1 dB 壓縮點；4) 於三個 PVT 條件下重複測試。",
+    "metrics": [
+      "conversion_gain_db",
+      "noise_figure_db",
+      "power_consumption_mv",
+      "ip3_dbm"
+    ]
+  },
+  "deliverables": [
+    "schematic netlist (ngspice .cir)",
+    "parameter sweep script (Python) for PVT corners",
+    "report PDF summarizing measured specs vs targets"
+  ],
+  "solver_format": "sp",
+  "est_effort_h": 80,
+  "hints": [
+    "使用差分負載與電流鏡偏置以同時提升線性與降低噪聲。",
+    "在 LO 輸入端加入高 Q LC 濾波器，抑制 LO 泄漏與相位噪聲。"
+  ],
+  "source": "user",
+  "date": "2026-12-18",
+  "id": "ISS-20261218-001",
+  "warnings": [
+    "未通過檢查（已用盡重試）：rf_frequency_ghz: op 必須是 >=、<= 或 between；lo_frequency_ghz: op 必須是 >=、<= 或 between"
+  ],
+  "validated": false
+}
