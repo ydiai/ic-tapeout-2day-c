@@ -1,0 +1,42 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * cdac.sp – 8‑bit binary‑weighted capacitor dac transient for msb step 0x7f→0x80
+
+warning, model type mismatch in line
+    s0 node0 vrefp vrefn ctrl0 sw
+warning, model type mismatch in line
+    s1 node1 vrefp vrefn ctrl1 sw
+warning, model type mismatch in line
+    s2 node2 vrefp vrefn ctrl2 sw
+warning, model type mismatch in line
+    s3 node3 vrefp vrefn ctrl3 sw
+warning, model type mismatch in line
+    s4 node4 vrefp vrefn ctrl4 sw
+warning, model type mismatch in line
+    s5 node5 vrefp vrefn ctrl5 sw
+warning, model type mismatch in line
+    s6 node6 vrefp vrefn ctrl6 sw
+warning, model type mismatch in line
+    s7 node7 vrefp vrefn ctrl7 sw
+Netlist line no. 14:
+Undefined parameter [hysteresis]
+Netlist line no. 14:
+ Expression err: 0.1 * hysteresis (small)
+Netlist line no. 14:
+ Formula() error.
+      |.param vh=0.1 * hysteresis (small)| : |vh|=|0.1 * hysteresis (small)|
+Netlist line no. 15:
+Undefined parameter [switch]
+Netlist line no. 15:
+ Expression err: 1n * switch transition time (rise/fall)
+Netlist line no. 15:
+ Formula() error.
+      |.param tsw=1n * switch transition time (rise/fall)| : |tsw|=|1n * switch transition time (rise/fall)|
+Netlist line no. 18:
+Undefined parameter [vh]
+Netlist line no. 18:
+Cannot compute substitute
+
+ERROR: fatal error in ngspice, exit(1)
