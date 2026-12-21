@@ -1,0 +1,100 @@
+{
+  "title": "On‑Die LDO/IVR for GPU Core Rail with Ultra‑Fast Load Step",
+  "domain": "analog",
+  "theme": "High‑speed on‑die low‑dropout regulator for GPU core supply",
+  "scenario": "設計一顆內嵌於 GPU 核心的 LDO/IVR，必須在 100 mA/ns 的負載階躍下維持供電穩定。此類負載會產生嚴重的電壓 undershoot，且對 PSRR@10 MHz、相位裕度 (PM) 以及靜態電流都有極限要求。多 PVT 角落下的性能拉鋸，使得電路在面積與功耗限制內極具挑戰性。",
+  "difficulty": 5,
+  "process_assumption": "28 nm CMOS, 1.0 V – 1.2 V core supply, 2‑metal‑stack MIM capacitor array, FT‑style device models.",
+  "specs": [
+    {
+      "name": "load_step_ma_per_ns",
+      "op": ">=",
+      "target": 100,
+      "unit": "mA/ns",
+      "cond": "step load from 0 to 2 A within 20 ns"
+    },
+    {
+      "name": "undershoot_mv",
+      "op": "<=",
+      "target": 30,
+      "unit": "mV",
+      "cond": "measured at output after load step, 10 ns window"
+    },
+    {
+      "name": "psrr_db_at_10mhz",
+      "op": ">=",
+      "target": 55,
+      "unit": "dB",
+      "cond": "supply ripple injected at input, 10 MHz sine"
+    },
+    {
+      "name": "phase_margin_deg",
+      "op": ">=",
+      "target": 60,
+      "unit": "deg",
+      "cond": "open‑loop Bode, 1 MHz–100 MHz"
+    },
+    {
+      "name": "quiescent_current_ua",
+      "op": "<=",
+      "target": 5,
+      "unit": "µA",
+      "cond": "no load, 25 °C"
+    },
+    {
+      "name": "area_um2",
+      "op": "<=",
+      "target": 2500,
+      "unit": "µm^2",
+      "cond": "post‑layout, including decoupling caps"
+    }
+  ],
+  "corners": [
+    "TT_25C",
+    "FF_125C",
+    "SS_-40C"
+  ],
+  "constraints": [
+    "Total power dissipation ≤ 150 mW at 1 A load",
+    "Maximum pin count 12 (VDD, GND, EN, FB, COMP, 7 external caps)",
+    "No external inductors"
+  ],
+  "tradeoffs": [
+    "提升相位裕度需要增加補償電容，會犧牲面積與功耗。",
+    "降低靜態電流會減少偏置電流，可能削弱 PSRR@10 MHz。",
+    "減小 undershoot 需要更快的錯誤放大器，導致功耗上升。"
+  ],
+  "pitfalls": [
+    "錯誤放大器的相位延遲未考慮 PVT 變化，導致部分角落不穩定。",
+    "忽略 MIM 電容的 ESR/ESL，會在快速負載階躍時產生額外 overshoot。"
+  ],
+  "acceptance": {
+    "tool": "sp",
+    "testbench_sketch": "spice netlist with voltage source Vload (step 0→2A @20ns), AC source for PSRR, .tran 0 200ns, .ac dec 100 1k 100M, .measure statements for undershoot, PSRR, PM, Iq, area (via .extract).",
+    "metrics": [
+      "undershoot_mv",
+      "psrr_db_at_10mhz",
+      "phase_margin_deg",
+      "quiescent_current_ua"
+    ]
+  },
+  "deliverables": [
+    "SPICE netlist (verilog‑AMS optional)",
+    "Parameter sweep script (Python) for PVT corners",
+    "Report summarizing measured specs vs targets",
+    "Layout floorplan (PDF) with area annotation"
+  ],
+  "solver_format": "sp",
+  "est_effort_h": 120,
+  "hints": [
+    "使用 Miller 補償與可變電阻/電容實現自適應相位裕度。",
+    "在 MIM 電容旁加入小型 RC 去耦，以抑制 ESR 引起的 overshoot。"
+  ],
+  "source": "auto",
+  "date": "2026-12-21",
+  "id": "ISS-20261221-002",
+  "warnings": [
+    "未通過檢查（已用盡重試）：acceptance.tool 必須是 ngspice/iverilog/python"
+  ],
+  "validated": false
+}

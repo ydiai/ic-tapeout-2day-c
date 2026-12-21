@@ -1,0 +1,31 @@
+{
+  "name": "On‑Die LDO/IVR for GPU Core Rail with Ultra‑Fast Load Step",
+  "process": "28 nm CMOS, 1.0 V – 1.2 V core supply, 2‑metal‑stack MIM capacitor array, FT‑style device models.",
+  "brief": "Total power dissipation ≤ 150 mW at 1 A load；Maximum pin count 12 (VDD, GND, EN, FB, COMP, 7 external caps)；No external inductors",
+  "specs": [
+    {
+      "name": "undershoot_mv",
+      "op": "<=",
+      "target": 30,
+      "unit": "mV"
+    },
+    {
+      "name": "psrr_db_at_10mhz",
+      "op": ">=",
+      "target": 55,
+      "unit": "dB"
+    },
+    {
+      "name": "phase_margin_deg",
+      "op": ">=",
+      "target": 60,
+      "unit": "deg"
+    },
+    {
+      "name": "quiescent_current_ua",
+      "op": "<=",
+      "target": 5,
+      "unit": "µA"
+    }
+  ]
+}

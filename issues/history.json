@@ -5,5 +5,12 @@
     "theme": "RF front‑end mixer for 2.4 GHz ISM band",
     "domain": "rf",
     "date": "2026-12-18"
+  },
+  {
+    "id": "ISS-20261221-002",
+    "title": "On‑Die LDO/IVR for GPU Core Rail with Ultra‑Fast Load Step",
+    "theme": "High‑speed on‑die low‑dropout regulator for GPU core supply",
+    "domain": "analog",
+    "date": "2026-12-21"
   }
 ]
