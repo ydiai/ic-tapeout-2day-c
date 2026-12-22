@@ -1,0 +1,19 @@
+{
+  "name": "Ultra‑Low‑Latency Async FIFO for 2 GHz GPU Clock Domain Crossing",
+  "process": "28 nm CMOS, 1.0 V core supply, standard cell library with multi‑Vt options",
+  "brief": "area: <0.12 mm^2；max_power: 150 mW；pin_count: <= 30 pins",
+  "specs": [
+    {
+      "name": "max_latency",
+      "op": "<=",
+      "target": 5,
+      "unit": "ns"
+    },
+    {
+      "name": "power_consumption",
+      "op": "<=",
+      "target": 120,
+      "unit": "mW"
+    }
+  ]
+}

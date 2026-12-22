@@ -1,0 +1,83 @@
+{
+  "title": "Ultra‑Low‑Latency Async FIFO for 2 GHz GPU Clock Domain Crossing",
+  "domain": "digital",
+  "theme": "CDC correctness with gray‑code pointers",
+  "scenario": "在 GPU 核心與外部記憶體控制器之間，需要一個深度 256 條目的非同步 FIFO，跨越 2 GHz 與 800 MHz 兩個時脈域。FIFO 必須在最壞情況下保證空/滿旗標不會產生偽陽性，且在高負載下仍能維持 <5 ns 的端到端延遲。此規格在高頻率、深度與功耗之間形成嚴峻拉扯。",
+  "difficulty": 5,
+  "process_assumption": "28 nm CMOS, 1.0 V core supply, standard cell library with multi‑Vt options",
+  "specs": [
+    {
+      "name": "fifo_depth_entries",
+      "op": "between",
+      "target": [
+        128,
+        512
+      ],
+      "unit": "entries",
+      "cond": "static configuration"
+    },
+    {
+      "name": "max_latency",
+      "op": "<=",
+      "target": 5,
+      "unit": "ns",
+      "cond": "worst‑case under full load"
+    },
+    {
+      "name": "clock_skew_margin",
+      "op": ">=",
+      "target": 200,
+      "unit": "ps",
+      "cond": "measured across PCB"
+    },
+    {
+      "name": "power_consumption",
+      "op": "<=",
+      "target": 120,
+      "unit": "mW",
+      "cond": "typical activity 80 % write, 20 % read"
+    }
+  ],
+  "corners": [
+    "TT, 25°C, 1.0 V",
+    "FF, -40°C, 0.9 V",
+    "SS, 125°C, 1.1 V"
+  ],
+  "constraints": [
+    "area: <0.12 mm^2",
+    "max_power: 150 mW",
+    "pin_count: <= 30 pins"
+  ],
+  "tradeoffs": [
+    "增加 FIFO 深度可降低寫入端的背壓，但會提升功耗與延遲；減少時脈偏移裕度可提升頻率容忍度，但會增加 metastability 失敗率。"
+  ],
+  "pitfalls": [
+    "灰碼指標同步失敗導致空/滿旗標翻轉",
+    "跨域時鐘抖動超過 200 ps 使 metastable 失敗率上升"
+  ],
+  "acceptance": {
+    "tool": "iverilog",
+    "testbench_sketch": "randomized write/read ratio (0‑100%) with independent 2 GHz & 800 MHz clocks, inject skew up to 300 ps, monitor empty/full flags and latency histogram.",
+    "metrics": [
+      "max_latency",
+      "power_consumption"
+    ]
+  },
+  "deliverables": [
+    "SystemVerilog FIFO RTL",
+    "Icarus/iverilog testbench",
+    "Power estimation script (Python)",
+    "Design brief with PVT analysis"
+  ],
+  "solver_format": "sv",
+  "est_effort_h": 120,
+  "hints": [
+    "使用雙階段同步器捕獲灰碼指標，並在讀寫側各加入 2‑stage CDC",
+    "在寫入側使用寫指標的 Gray‑to‑Binary 轉換以簡化滿旗標判斷"
+  ],
+  "source": "auto",
+  "date": "2026-12-22",
+  "id": "ISS-20261222-003",
+  "warnings": [],
+  "validated": true
+}

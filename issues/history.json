@@ -12,5 +12,12 @@
     "theme": "High‑speed on‑die low‑dropout regulator for GPU core supply",
     "domain": "analog",
     "date": "2026-12-21"
+  },
+  {
+    "id": "ISS-20261222-003",
+    "title": "Ultra‑Low‑Latency Async FIFO for 2 GHz GPU Clock Domain Crossing",
+    "theme": "CDC correctness with gray‑code pointers",
+    "domain": "digital",
+    "date": "2026-12-22"
   }
 ]
