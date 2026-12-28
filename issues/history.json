@@ -19,5 +19,12 @@
     "theme": "CDC correctness with gray‑code pointers",
     "domain": "digital",
     "date": "2026-12-22"
+  },
+  {
+    "id": "ISS-20261228-004",
+    "title": "10‑bit 100 MS/s SAR ADC Behavioral Challenge",
+    "theme": "High‑speed SAR ADC with comparator noise and CDAC mismatch",
+    "domain": "mixed",
+    "date": "2026-12-28"
   }
 ]

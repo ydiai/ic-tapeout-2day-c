@@ -1,0 +1,19 @@
+{
+  "name": "10‑bit 100 MS/s SAR ADC Behavioral Challenge",
+  "process": "65nm CMOS, 1.2 V core, typical corner models available",
+  "brief": "area_um2: <= 0.25e6；max_pin_count: <= 120；output_latency_ns: <= 30",
+  "specs": [
+    {
+      "name": "enob_bits",
+      "op": ">=",
+      "target": 9.0,
+      "unit": "bits"
+    },
+    {
+      "name": "power_consumption_mw",
+      "op": "<=",
+      "target": 45,
+      "unit": "mW"
+    }
+  ]
+}
