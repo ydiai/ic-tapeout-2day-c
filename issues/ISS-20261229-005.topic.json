@@ -1,0 +1,31 @@
+{
+  "name": "5GHz Inductive‑Degenerated LNA Design Challenge",
+  "process": "65nm CMOS RF CMOS (ft=150GHz, fmax=250GHz), metal‑1/2 inductors, MIM caps, 1.2V supply",
+  "brief": "area_um2: <= 0.025；power_mw: <= 15；pin_count: <= 6",
+  "specs": [
+    {
+      "name": "nf_db",
+      "op": "<=",
+      "target": 1.2,
+      "unit": "dB"
+    },
+    {
+      "name": "s21_db",
+      "op": ">=",
+      "target": 15,
+      "unit": "dB"
+    },
+    {
+      "name": "s11_db",
+      "op": "<=",
+      "target": -10,
+      "unit": "dB"
+    },
+    {
+      "name": "iip3_dbm",
+      "op": ">=",
+      "target": -5,
+      "unit": "dBm"
+    }
+  ]
+}

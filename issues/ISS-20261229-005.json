@@ -1,0 +1,97 @@
+{
+  "title": "5GHz Inductive‑Degenerated LNA Design Challenge",
+  "domain": "rf",
+  "theme": "Low‑Noise Amplifier with inductive degeneration",
+  "scenario": "設計一顆在 5 GHz 工作的 LNA，必須同時滿足極低噪聲指數 (NF) 與高增益 (S21)；同時受限於有限 Q 值的退耦電感與穩定因子 K>1。此規格在 GPU/AI 加速器的高速 SerDes 前端極具挑戰，因為功耗與面積受限，且必須在 2 GHz+ 時脈環境下保持線性。",
+  "difficulty": 5,
+  "process_assumption": "65nm CMOS RF CMOS (ft=150GHz, fmax=250GHz), metal‑1/2 inductors, MIM caps, 1.2V supply",
+  "specs": [
+    {
+      "name": "nf_db",
+      "op": "<=",
+      "target": 1.2,
+      "unit": "dB",
+      "cond": "room temperature, 1 dB compression point"
+    },
+    {
+      "name": "s21_db",
+      "op": ">=",
+      "target": 15,
+      "unit": "dB",
+      "cond": "5 GHz, small‑signal"
+    },
+    {
+      "name": "s11_db",
+      "op": "<=",
+      "target": -10,
+      "unit": "dB",
+      "cond": "5 GHz, VSWR<2"
+    },
+    {
+      "name": "iip3_dbm",
+      "op": ">=",
+      "target": -5,
+      "unit": "dBm",
+      "cond": "1 dB compression point"
+    },
+    {
+      "name": "inductor_q",
+      "op": ">=",
+      "target": 12,
+      "unit": "",
+      "cond": "spiral on‑chip inductor at 5 GHz"
+    },
+    {
+      "name": "k_factor",
+      "op": ">",
+      "target": 1,
+      "unit": "",
+      "cond": "unconditionally stable"
+    }
+  ],
+  "corners": [
+    "TT, 27°C, 1.2V",
+    "FF, -40°C, 1.1V",
+    "SS, 125°C, 1.3V"
+  ],
+  "constraints": [
+    "area_um2: <= 0.025",
+    "power_mw: <= 15",
+    "pin_count: <= 6"
+  ],
+  "tradeoffs": [
+    "提升 NF 需要更大退耦電感 (提升 L), 但電感 Q 受限會降低增益與穩定因子 K；提高 IIP3 必須加大跨導 (gm) 使功耗上升；降低 S11 需要匹配網路，會佔用額外面積。"
+  ],
+  "pitfalls": [
+    "電感 Q 低於規格導致 K<1，產生振盪。",
+    "過度增大跨導導致偏置電流超過功耗上限，產生熱失效。"
+  ],
+  "acceptance": {
+    "tool": "ngspice",
+    "testbench_sketch": "include LNA schematic, AC analysis from 4‑6 GHz for S‑parameters, noise analysis for NF, two‑tone test at 5 GHz for IIP3, DC sweep for bias power.",
+    "metrics": [
+      "nf_db",
+      "s21_db",
+      "s11_db",
+      "iip3_dbm"
+    ]
+  },
+  "deliverables": [
+    "SPICE netlist (.sp)",
+    "Parameter sweep script (Python) for PVT corners",
+    "Report PDF summarizing results and trade‑off analysis"
+  ],
+  "solver_format": "sp",
+  "est_effort_h": 120,
+  "hints": [
+    "使用共源+退耦電感結構，先在 TT 條件下調整 L 和 C 以滿足 S11，再在 FF/SS 角落檢查 K。",
+    "利用 ngspice 的 .noise 與 .fourier 指令分別取得 NF 與 IIP3，確保測試信號功率在 -30 dBm 附近。"
+  ],
+  "source": "auto",
+  "date": "2026-12-29",
+  "id": "ISS-20261229-005",
+  "warnings": [
+    "未通過檢查（已用盡重試）：inductor_q: 缺 unit；k_factor: op 必須是 >=、<= 或 between；k_factor: 缺 unit"
+  ],
+  "validated": false
+}

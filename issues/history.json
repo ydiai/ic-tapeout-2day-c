@@ -26,5 +26,12 @@
     "theme": "High‑speed SAR ADC with comparator noise and CDAC mismatch",
     "domain": "mixed",
     "date": "2026-12-28"
+  },
+  {
+    "id": "ISS-20261229-005",
+    "title": "5GHz Inductive‑Degenerated LNA Design Challenge",
+    "theme": "Low‑Noise Amplifier with inductive degeneration",
+    "domain": "rf",
+    "date": "2026-12-29"
   }
 ]

@@ -1,0 +1,143 @@
+{
+  "issue_id": "ISS-20261229-005",
+  "title": "5GHz Inductive‑Degenerated LNA Design Challenge",
+  "format": "sp",
+  "tool": "ngspice",
+  "attempts": 3,
+  "history": [
+    {
+      "attempt": 1,
+      "static": [],
+      "specs": [
+        {
+          "name": "nf_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "s21_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "s11_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "iip3_dbm",
+          "worst": null,
+          "status": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "static": [],
+      "specs": [
+        {
+          "name": "nf_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "s21_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "s11_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "iip3_dbm",
+          "worst": null,
+          "status": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "static": [],
+      "specs": [
+        {
+          "name": "nf_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "s21_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "s11_db",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "iip3_dbm",
+          "worst": null,
+          "status": "UNKNOWN"
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "scenarios": [
+    "TT",
+    "SS_hot",
+    "FF_cold"
+  ],
+  "specs": [
+    {
+      "name": "nf_db",
+      "op": "<=",
+      "target": 1.2,
+      "worst": null,
+      "per_scenario": [
+        null,
+        null,
+        null
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "name": "s21_db",
+      "op": ">=",
+      "target": 15,
+      "worst": null,
+      "per_scenario": [
+        null,
+        null,
+        null
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "name": "s11_db",
+      "op": "<=",
+      "target": -10,
+      "worst": null,
+      "per_scenario": [
+        null,
+        null,
+        null
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "name": "iip3_dbm",
+      "op": ">=",
+      "target": -5,
+      "worst": null,
+      "per_scenario": [
+        null,
+        null,
+        null
+      ],
+      "status": "UNKNOWN"
+    }
+  ]
+}
